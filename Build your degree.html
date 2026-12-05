@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your degree</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f1f5f7;--sf:#fff;--ink:#14232e;--mut:#5b6e7a;--line:#d3dde3;--ac:#0e7c86;--acs:#d9f0f2;--hi:#f0b23e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1920;--sf:#16252e;--ink:#e4edf1;--mut:#93a8b3;--line:#2a3d48;--ac:#4cc3cc;--acs:#123a40}}
+:root[data-theme="dark"]{--bg:#0e1920;--sf:#16252e;--ink:#e4edf1;--mut:#93a8b3;--line:#2a3d48;--ac:#4cc3cc;--acs:#123a40}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:10}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--line);padding:10px 16px}
+.in{max-width:1180px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+h1{font-size:18px;margin:0;font-weight:600;flex:1 1 200px}
+b.l{font-size:13px;font-weight:600;white-space:nowrap}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.step button{border:0;background:var(--bg);color:var(--ink);width:28px;height:28px;font-size:16px;cursor:pointer}
+.step span{min-width:38px;text-align:center;font-weight:600}
+.prog{flex:1 1 220px;min-width:140px}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--ac);transition:width .2s}
+.fill.done{background:var(--hi)}
+.msg{font-size:12px;color:var(--mut);margin-top:3px}
+.btn{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.ctl{max-width:1180px;margin:0 auto;padding:14px 16px 0}
+.ctl h2{margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:18px;padding:6px 13px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff;font-weight:500}
+main{max-width:1180px;margin:0 auto;padding:6px 16px 16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+h2{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:500}
+.q{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sf);color:var(--ink);margin-bottom:8px}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;max-height:70vh;overflow-y:auto;padding-right:2px}
+.sub{border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:8px;padding:8px 10px;text-align:left;font:inherit;font-size:13.5px;cursor:pointer;display:flex;justify-content:space-between;gap:6px;align-items:flex-start;min-height:46px}
+.sub small{color:var(--mut);font-size:11px;white-space:nowrap}
+.sub:hover{border-color:var(--ac)}
+.sub.on{border-color:var(--ac);background:var(--acs);font-weight:500}
+.sub:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.res{display:flex;flex-direction:column;gap:9px}
+.f{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.f.top{border:2px solid var(--hi)}
+.f.dim{opacity:.5}
+.fh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.nm{font-size:16px;font-weight:600}
+.grp{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.meta{font-size:12px;color:var(--mut);text-align:right}
+.bl{color:var(--mut);font-size:13px;margin:2px 0 6px}
+.meter{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.meter i{display:block;height:100%;background:var(--ac)}
+.f.top .meter i{background:var(--hi)}
+.cs{display:flex;flex-wrap:wrap;gap:5px}
+.cs span{font-size:12px;background:var(--acs);border-radius:10px;padding:2px 8px}
+.badge{font-size:12px;font-weight:600;color:#14232e;background:var(--hi);border-radius:10px;padding:1px 8px;margin-left:8px}
+.el{font-size:12px;margin-top:6px;color:var(--mut)}
+.el.y{color:var(--ac);font-weight:500}
+.sum{background:var(--hi);color:#14232e;border-radius:8px;padding:10px 14px;font-weight:500}
+.hint{border:1.5px dashed var(--line);border-radius:8px;padding:14px;color:var(--mut);font-size:13px}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in row">
+  <h1>Build your degree</h1>
+  <b class="l">Credit requirement</b>
+  <span class="step"><button id="m" aria-label="Fewer credits">−</button><span id="req">100</span><button id="p" aria-label="More credits">+</button></span>
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><div class="msg" id="msg"></div></div>
+  <button class="btn pri" id="af">Auto-fill</button><button class="btn" id="rs">Clear</button>
+</div></div>
+<div class="ctl">
+  <h2>Step 1. What general direction interests you?</h2>
+  <div class="chips" id="dirs"></div>
+  <h2>Step 2. What did you study in intermediate?</h2>
+  <div class="chips" id="bgs"></div>
+</div>
+<main>
+  <section><h2>Step 3. Tap courses that sound interesting. These are real university courses.</h2>
+  <input class="q" id="q" placeholder="Search courses, e.g. calculus, anatomy, law" aria-label="Search courses">
+  <div class="subs" id="subs"></div></section>
+  <section><h2>Step 4. Your matching degrees</h2><div class="res" id="res"></div>
+  <p class="note">A full degree is about 120 credit hours. This tool counts roughly 100 of them (major courses, 3 each) and leaves about 20 for compulsory courses like Pakistan Studies, Islamiat and English, which each university adds. Matches use your interests only, not marks or job market. Entry tests (MDCAT, ECAT, NET, LAT…), eligibility and merit change yearly and differ by university, so confirm on the admissions page. Engineering degrees should be PEC-accredited and A Levels need IBCC equivalence.</p></section>
+</main>
+<script>
+const DIR={E:"Engineering & Tech",H:"Health & Medicine",S:"Pure & Life Sciences",A:"Arts, Humanities & Law",B:"Business",C:"Creative & Other"};
+const BG={any:"Not sure",pe:"FSc Pre-Engineering",pm:"FSc Pre-Medical",ic:"ICS (Computer Science)",fa:"FA / I.A. (Arts)",co:"I.Com (Commerce)",al:"A Levels"};
+const C={cal:"Calculus I",cal2:"Calculus II & Multivariable",la:"Linear Algebra",de:"Differential Equations",ps:"Probability & Statistics",nm:"Numerical Methods",dm:"Discrete Mathematics",ra:"Real Analysis",cx:"Complex Analysis",ab:"Abstract Algebra",op:"Optimization",
+ph1:"Applied Physics",em:"Electricity & Magnetism",qm:"Quantum Mechanics",ot:"Optics & Waves",th:"Thermodynamics",sm:"Statistical Mechanics",cm:"Classical Mechanics",mp:"Mathematical Physics",nu:"Nuclear Physics",ss:"Solid State Physics",
+sta:"Statics",dy:"Dynamics",som:"Strength of Materials",fm:"Fluid Mechanics",ht:"Heat & Mass Transfer",vib:"Vibration Analysis",md:"Machine Design",cad:"CAD & Engineering Drawing",mfg:"Manufacturing Processes",cam:"CNC & CAM",ms:"Materials Science",fea:"Finite Element Analysis",cfd:"Computational Fluid Dynamics",ct:"Control Systems",mtr:"Mechatronics",rob:"Robotics & Kinematics",ice:"IC Engines",tb:"Turbomachinery",ref:"Refrigeration & Air Conditioning",pp:"Power Plant Engineering",
+aer:"Aerodynamics",fl:"Flight Mechanics",asr:"Aerospace Structures",pr:"Rocket & Jet Propulsion",ob:"Orbital Mechanics",av:"Avionics & Navigation",gd:"Gas Dynamics",ac:"Aircraft Design",
+cir:"Circuit Analysis",an:"Analog Electronics",dl:"Digital Logic Design",emb:"Embedded Systems",sg:"Signals & Systems",cs:"Communication Systems",dsp:"Digital Signal Processing",pw:"Power Systems",pe:"Power Electronics",mc:"Electrical Machines",emw:"EM Fields & Waves",vl:"VLSI Design",rf:"Antennas & RF",mpu:"Microprocessors",ins:"Instrumentation & Measurement",nt:"Computer Networks",wl:"Wireless Networks",
+pf:"Programming Fundamentals",oop:"Object-Oriented Programming",dsa:"Data Structures & Algorithms",db:"Databases",os:"Operating Systems",sen:"Software Engineering",ai:"Artificial Intelligence",ml:"Machine Learning",dlr:"Deep Learning",cv:"Computer Vision",toc:"Theory of Computation",sec:"Information Security",web:"Web Development",coa:"Computer Architecture",cc:"Cloud Computing",hci:"HCI & UI/UX",dsc:"Data Science & Analytics",cry:"Cryptography",
+sur:"Surveying",sa:"Structural Analysis",rcd:"Reinforced Concrete Design",sol:"Soil Mechanics",hy:"Hydraulics & Hydrology",tr:"Transportation Engineering",cm2:"Construction Management",ee:"Environmental Engineering",meb:"Mass & Energy Balances",cre:"Chemical Reaction Engineering",uo:"Unit Operations",pdn:"Process Design",
+cb:"Cell Biology",gn:"Genetics",mi:"Microbiology",bch:"Biochemistry",mol:"Molecular Biology",an2:"Human Anatomy",phs:"Human Physiology",pa:"Pathology",pcl:"Pharmacology",im:"Immunology",ep:"Epidemiology & Public Health",nu2:"Clinical Nutrition",ec:"Ecology",bp:"Bioprocess Engineering",bs:"Biostatistics",nf:"Nursing Fundamentals",ri:"Radiographic Imaging",pt:"Physiotherapy Techniques",dnt:"Dental Anatomy",mm:"Medicinal Chemistry",ph2:"Pharmaceutics",lab:"Clinical Laboratory Methods",vet:"Animal Husbandry & Veterinary Science",
+gc:"General Chemistry",oc:"Organic Chemistry",ic:"Inorganic Chemistry",pc:"Physical Chemistry",ach:"Analytical Chemistry",ge:"Geology & Mineralogy",es:"Environmental Science",ag:"Crop Science & Agronomy",ss2:"Soil Science",fp:"Food Processing & Safety",
+li:"English Literature",lg:"Linguistics",cw:"Creative Writing",wh:"World History",sh:"South Asian History",pt2:"Political Theory",ir:"International Relations Theory",cl:"Constitutional Law",cr:"Criminal Law",ctr:"Contract Law",py:"Introduction to Psychology",cg:"Cognitive Psychology",ab2:"Abnormal Psychology",so:"Sociology",me:"Microeconomics",ma:"Macroeconomics",dv:"Development Economics",em2:"Econometrics",is:"Islamic Studies & Fiqh",ur:"Urdu Literature",ar:"Arabic Language",zh:"Chinese Language",jr:"Journalism & Reporting",pr2:"Public Relations",md2:"Media Studies",ed:"Educational Psychology",pg:"Pedagogy & Curriculum",sw:"Social Work Practice",rm:"Research Methods",fl2:"Philosophy & Logic",
+ac2:"Financial Accounting",mg:"Principles of Management",mk:"Marketing Management",cf:"Corporate Finance",ca:"Cost & Management Accounting",au:"Auditing",tx:"Taxation",ob2:"Organizational Behaviour",hr:"Human Resource Management",om:"Operations Management",sc:"Supply Chain Management",bk:"Banking & Financial Markets",iv:"Investment Analysis",en:"Entrepreneurship",bl:"Business Law",dg:"Digital Marketing",
+dd:"Drawing & Design Fundamentals",co:"Colour Theory",tp:"Typography",gs:"Graphic Design Studio",an3:"Animation",ph3:"Photography",fi:"Film Production",th2:"Theatre & Performance",fd:"Fashion Design & Draping",tx2:"Textile Science",ad:"Architectural Design Studio",bc:"Building Construction & Materials",ah:"Art & Architecture History",id:"Interior Design Studio",pd:"Product Design & Ergonomics",ho:"Hospitality Operations",fb:"Food & Beverage Management",tm:"Tourism Management",ex:"Exercise Physiology",sc2:"Sports Coaching",bm:"Biomechanics"};
+const EN="ECAT / NET / uni test";
+const M={
+me:["E","BS Mechanical Engineering","4 yrs",EN,"Machines, energy, manufacturing, design.","pe,al","cal cal2 la de ps nm ph1 sta dy som fm ht vib md cad mfg cam ms fea cfd ct mtr rob ice tb ref pp th pf"],
+ee:["E","BS Electrical Engineering","4 yrs",EN,"Power systems, circuits, control.","pe,al","cal cal2 la de ps nm ph1 cir an dl emb sg cs dsp pw pe mc emw mpu ins ct th pf"],
+ce:["E","BS Civil Engineering","4 yrs",EN,"Buildings, roads, bridges, water.","pe,al","cal cal2 la de ps nm ph1 sta dy som fm sur sa rcd sol hy tr cm2 ee ms cad"],
+che:["E","BS Chemical Engineering","4 yrs",EN,"Plants, processes, fuels.","pe,al","cal cal2 la de ps nm gc oc pc th fm ht meb cre uo pdn ct ms ach"],
+ae:["E","BS Aerospace / Avionics Eng.","4 yrs",EN,"Aircraft, rockets, flight control.","pe,al","cal cal2 la de ps nm ph1 sta dy som fm th aer fl asr pr ob av gd ac ct fea cfd vib"],
+mt:["E","BS Mechatronics & Robotics","4 yrs",EN,"Robots, automation, embedded control.","pe,al","cal la de ps ph1 cir an dl emb mpu sg ct mtr rob sta dy md cad pf ai cv"],
+se:["E","BS Software Engineering","4 yrs","University test","Building large software systems.","pe,ic,al","cal la dm ps pf oop dsa db os sen web hci coa nt sec ai cc toc"],
+cs:["E","BS Computer Science","4 yrs","University test","Algorithms, systems, programming.","pe,ic,al","cal la dm ps pf oop dsa db os coa nt toc ai ml sec web sen cc cry"],
+ai:["E","BS AI / Data Science","4 yrs","University test","Machine learning and analytics.","pe,ic,al","cal cal2 la ps op dm pf oop dsa db ai ml dlr cv dsc nm toc sen"],
+cy:["E","BS Cyber Security","4 yrs","University test","Securing systems and networks.","pe,ic,al","cal dm pf oop dsa os nt db sec cry cc web sen coa"],
+et:["E","BS Electronics / Telecom Eng.","4 yrs",EN,"Chips, signals, wireless.","pe,al","cal cal2 la de ps cir an dl sg cs dsp emw rf wl nt mpu emb vl ct"],
+ie:["E","BS Industrial & Manufacturing Eng.","4 yrs",EN,"Production, quality, operations.","pe,al","cal la de ps ph1 sta som ms mfg cam cad om sc ct fea pf"],
+mat:["E","BS Materials / Metallurgical Eng.","4 yrs",EN,"Metals, polymers, composites.","pe,al","cal cal2 la de ps ph1 gc ms th som ss ach ic pc fm ht"],
+bme:["E","BS Biomedical Engineering","4 yrs",EN,"Medical devices and imaging.","pe,al","cal la de ps ph1 cir an dl sg ins an2 phs cb ct emb dsp bs"],
+ar:["E","B.Arch Architecture","5 yrs","Uni test + portfolio","Design of buildings and cities.","pe,ic,al","dd co ah ad bc cad sur sa ms id"],
+mbbs:["H","MBBS (Medicine)","5 yrs","MDCAT","Doctor of medicine.","pm,al","cb an2 phs bch mi pa pcl im ep bs gn nu2 ri"],
+bds:["H","BDS (Dentistry)","4 yrs","MDCAT","Teeth and oral health.","pm,al","cb an2 phs bch dnt mi pa pcl im ep bs"],
+phr:["H","Pharm-D (Pharmacy)","5 yrs","Uni test / merit","Medicines and pharmacy practice.","pm,al","gc oc ic pc bch an2 phs mi pcl ph2 mm pa lab bs"],
+dpt:["H","DPT (Physical Therapy)","5 yrs","Uni test / merit","Rehab and physiotherapy.","pm,al","an2 phs bm pt ex pa ep bs ph1"],
+nur:["H","BS Nursing","4 yrs","Merit / test","Patient care.","pm,al","an2 phs mi nf pcl nu2 ep pa py bs"],
+mlt:["H","BS Medical Lab Technology","4 yrs","Merit / test","Diagnostic lab tests.","pm,al","cb bch mi lab pa im gn mol bs"],
+rad:["H","BS Radiology & Imaging","4 yrs","Merit / test","X-ray, CT and MRI.","pm,al","an2 phs ph1 em ri pa ep ins"],
+nut:["H","BS Nutrition & Dietetics","4 yrs","Merit / test","Diet and clinical nutrition.","pm,al","an2 phs bch nu2 fp ep mi bs py"],
+phl:["H","BS Public Health","4 yrs","Merit / test","Disease prevention.","pm,pe,al","ep bs so es nu2 mi py rm sw"],
+dvm:["H","DVM (Veterinary Medicine)","5 yrs","Uni test","Animal doctors.","pm,al","cb an2 phs bch mi pa pcl vet gn ep"],
+bt:["S","BS Biotechnology","4 yrs","Uni test","Genetics and bioprocesses.","pm,al","cb gn mi bch mol im bp gc oc bs"],
+mic:["S","BS Microbiology","4 yrs","Merit / test","Bacteria, viruses, lab research.","pm,al","cb mi bch gn mol im ec ach lab"],
+bch2:["S","BS Biochemistry","4 yrs","Merit / test","Chemistry of living things.","pm,al","gc oc bch cb mol gn pc ach mi"],
+zo:["S","BS Zoology / Botany / Genetics","4 yrs","Merit / test","Life sciences research.","pm,al","cb gn ec mi bch mol bs es"],
+agr:["S","BS Agriculture","4 yrs","Merit / test","Crops, soil, farm science.","pm,pe,al","ag ss2 gc ec es bs fp mi gn"],
+fsd:["S","BS Food Science","4 yrs","Merit / test","Food safety and processing.","pm,pe,al","gc oc bch mi fp nu2 ach bp"],
+env:["S","BS Environmental Science","4 yrs","Merit / test","Climate and ecosystems.","pm,pe,ic,al","es ec gc ge hy ee ep bs"],
+phy:["S","BS Physics","4 yrs","Merit / test","Fundamental physics.","pe,ic,al","cal cal2 la de cm em qm ot th sm mp nu ss nm ph1"],
+chm:["S","BS Chemistry","4 yrs","Merit / test","Reactions and analysis.","pe,pm,al","gc oc ic pc ach cal ps ph1 th ms"],
+mth:["S","BS Mathematics","4 yrs","Merit / test","Pure and applied maths.","pe,ic,al","cal cal2 la de ra cx ab nm op dm ps mp"],
+sta:["S","BS Statistics","4 yrs","Merit / test","Probability and data.","pe,ic,co,al","cal cal2 la ps nm op dm em2 dsc rm"],
+geo:["S","BS Geology / Earth Sciences","4 yrs","Merit / test","Minerals, oil, hazards.","pe,pm,al","ge gc es sur hy ss2 cal ph1"],
+eco:["A","BS Economics","4 yrs","Merit; maths helps","Markets and policy.","*","me ma dv em2 ps cal rm cf bk so pt2"],
+psy:["A","BS Psychology","4 yrs","Merit / test","Behaviour and counselling.","*","py cg ab2 so rm ps ed bs fl2 sw"],
+soc:["A","BS Sociology","4 yrs","Merit / test","Society and culture.","*","so sw rm pt2 wh sh py ps"],
+pol:["A","BS Political Science","4 yrs","Merit / test","Government and policy.","*","pt2 ir cl wh sh so rm me ma"],
+irs:["A","BS International Relations","4 yrs","Merit / test","Diplomacy, global affairs.","*","ir pt2 wh cl zh ar ma rm sh"],
+edu:["A","B.Ed / BS Education","4 yrs","Merit / test","Teaching.","*","ed pg py rm ur li ps sw"],
+mcm:["A","BS Mass Communication","4 yrs","Merit / test","Journalism, PR, media.","*","jr pr2 md2 cw li rm pt2 dg ph3"],
+eng:["A","BS English Literature & Linguistics","4 yrs","Merit + English","Language and writing.","*","li lg cw wh fl2 rm ur"],
+urd:["A","BS Urdu / Regional Languages","4 yrs","Merit / test","Literature and language.","*","ur li lg wh ar is"],
+isl:["A","BS Islamic Studies","4 yrs","Merit / test","Islamic law and history.","*","is ar cl wh sh fl2 pt2"],
+his:["A","BS History","4 yrs","Merit / test","Past societies, research.","*","wh sh pt2 ir rm so"],
+lng:["A","BS Chinese / Arabic / Foreign Languages","4 yrs","Merit / test","Languages for diplomacy, trade.","*","zh ar lg li ir"],
+sws:["A","BS Social Work","4 yrs","Merit / test","Community and welfare.","*","sw so py rm ed pt2"],
+dss:["A","BS Defence & Strategic Studies","4 yrs","Merit / test","Security and strategy.","*","ir pt2 wh sh cl rm ma"],
+law:["A","LLB (Law)","5 yrs","LAT (HEC)","Courts and public law.","*","cl cr ctr bl is pt2 fl2 ir"],
+bba:["B","BBA Business Administration","4 yrs","Uni test","Management and strategy.","*","mg mk ac2 cf ob2 hr om ps me ma bl en dg"],
+af:["B","BS Accounting & Finance","4 yrs","Uni test","Audit, tax, reporting.","*","ac2 ca au tx cf bl me ma ps bk iv"],
+bf:["B","BS Banking & Finance","4 yrs","Uni test","Banks and investing.","*","cf bk iv ac2 me ma ps em2 bl"],
+mkt:["B","BS Marketing","4 yrs","Uni test","Brands, sales, digital.","*","mk dg ob2 en ac2 me ps jr pr2"],
+scm:["B","BS Supply Chain & Logistics","4 yrs","Uni test","Procurement, shipping.","*","sc om ps ac2 mg mk bl"],
+pad:["B","BS Public Administration","4 yrs","Merit / test","Managing public bodies.","*","mg pt2 ob2 hr cl me ma rm"],
+fa:["C","BFA Fine Arts","4 yrs","Portfolio + test","Painting, sculpture.","*","dd co ah ph3 an3 gs"],
+gd:["C","BS Graphic / Digital Design","4 yrs","Portfolio + test","Branding, UI/UX, animation.","*","dd co tp gs an3 ph3 hci dg"],
+fas:["C","BS Fashion & Textile Design","4 yrs","Portfolio + test","Garments and textiles.","*","dd co fd tx2 ah mk"],
+fm:["C","BS Film, Drama & Performing Arts","4 yrs","Audition / portfolio","Film, theatre, music.","*","fi th2 ph3 an3 cw ah md2"],
+ind:["C","BS Interior Design","4 yrs","Portfolio + test","Interiors and spaces.","*","dd co id ad bc ah cad"],
+pdd:["C","BS Product / Industrial Design","4 yrs","Portfolio + test","Everyday products.","*","dd co pd cad ms ph3 mfg"],
+hos:["C","BS Hospitality & Tourism","4 yrs","Merit / test","Hotels, travel, events.","*","ho fb tm mg mk ac2 hr"],
+sp:["C","BS Sports Science","4 yrs","Merit + fitness","Training and coaching.","*","ex bm sc2 phs nu2 ps py"]
+};
+for(const k in M)M[k][6]=M[k][6].split(" ");
+let req=100,sel=new Set(),dir="all",bg="any",q="";
+const $=id=>document.getElementById(id);
+const ok=k=>bg==="any"||M[k][5]==="*"||M[k][5].split(",").includes(bg);
+const mk=()=>Object.keys(M).filter(k=>dir==="all"||M[k][0]===dir);
+const score=k=>M[k][6].filter(c=>sel.has(c)).length;
+const rank=()=>mk().sort((a,b)=>(ok(b)-ok(a))||(score(b)-score(a))||(score(b)/M[b][6].length-score(a)/M[a][6].length));
+function render(){
+  const cr=sel.size*3,left=req-cr,full=left<3;
+  $("dirs").innerHTML=[["all","Not sure, show all"],...Object.entries(DIR)].map(([k,v])=>`<button class="chip${dir===k?" on":""}" data-d="${k}">${v}</button>`).join("");
+  $("bgs").innerHTML=Object.entries(BG).map(([k,v])=>`<button class="chip${bg===k?" on":""}" data-b="${k}">${v}</button>`).join("");
+  let ids=[...new Set(mk().flatMap(k=>M[k][6]))].filter(c=>C[c].toLowerCase().includes(q));
+  $("subs").innerHTML=ids.map(c=>`<button class="sub${sel.has(c)?" on":""}" data-c="${c}" ${full&&!sel.has(c)?"disabled":""} aria-pressed="${sel.has(c)}"><span>${C[c]}</span><small>3 cr</small></button>`).join("")||'<div class="hint">No course matches that search.</div>';
+  $("req").textContent=req;
+  const f=$("fill");f.style.width=Math.min(100,cr/req*100)+"%";f.classList.toggle("done",full);
+  $("msg").textContent=full?`${cr} of ${req} credit hours. Requirement met. Remove one to swap.`:`${cr} of ${req} credit hours. About ${Math.ceil(left/3)} more courses, or tap Auto-fill.`;
+  const r=rank(),topOk=r.filter(ok).filter(k=>score(k)>0).slice(0,2);
+  let h="";
+  if(cr<9)h+=`<div class="hint">Tap 3 or more courses on the left to see your best matches. Not sure? Tap anything that sounds interesting. Courses you skip never count against a degree.</div>`;
+  else if(topOk.length)h+=`<div class="sum">Your best fits: ${topOk.map(k=>M[k][1]).join(" and ")}</div>`;
+  h+=r.map(k=>{const d=M[k],e=ok(k),s=score(k),top=cr>=9&&topOk.includes(k),mt=d[6].filter(c=>sel.has(c));return `<div class="f${top?" top":""}${e?"":" dim"}"><div class="fh"><div><div class="grp">${DIR[d[0]]}</div><span class="nm">${d[1]}</span>${top?'<span class="badge">Top match</span>':""}</div><div class="meta">${d[2]}<br>${d[3]}</div></div><div class="bl">${d[4]}</div><div class="meter"><i style="width:${s/d[6].length*100}%"></i></div><div class="cs">${mt.slice(0,7).map(c=>`<span>${C[c]}</span>`).join("")}${mt.length>7?`<span>+${mt.length-7} more</span>`:""}</div><div class="el">${s} of ${d[6].length} typical core courses picked</div>${bg==="any"?"":e?'<div class="el y">✓ Open to your background</div>':'<div class="el">✗ Usually needs a different intermediate background or bridge courses</div>'}</div>`}).join("");
+  $("res").innerHTML=h;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-d],[data-b],[data-c]");if(!t||t.disabled)return;
+  if(t.dataset.d)dir=t.dataset.d;
+  else if(t.dataset.b)bg=t.dataset.b;
+  else{const c=t.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);}
+  render();
+});
+$("q").oninput=e=>{q=e.target.value.toLowerCase();render();};
+$("m").onclick=()=>{if(req>60){req-=10;while(sel.size*3>req)sel.delete([...sel].pop());render();}};
+$("p").onclick=()=>{if(req<120){req+=10;render();}};
+$("rs").onclick=()=>{sel.clear();render();};
+$("af").onclick=()=>{const t=rank().filter(ok).find(k=>score(k)>0);if(!t)return;for(const c of M[t][6]){if(req-sel.size*3<3)break;sel.add(c);}render();};
+render();
+</script>
+</body>
+</html>
