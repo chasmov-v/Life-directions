@@ -1,2 +1,0 @@
-Note that this has been made using claude Ai, and is only meant to be an assist in choosing what path one wants to take, the credit hours and actual subjects may vary, however the field can give a good idea of what one is best at
-personally how i would use it is, choose ur preferred direction, then select like 10 or so subjects that one is best at, and click auto-fill, and then remove and make it better
